@@ -447,17 +447,17 @@ function prefix_batch_request_parameters() {
 function prefix_validate_requests( $requests, $request, $param_key ) {
 	// If requests isn't an array of requests then we don't process the batch.
 	if ( ! is_array( $requests ) ) {
-		return new WP_Error( 'rest_invald_param', esc_html__( 'The requests parameter must be an array of requests.' ), array( 'status' => 400 ) );
+		return new WP_Error( 'rest_invalid_param', esc_html__( 'The requests parameter must be an array of requests.' ), array( 'status' => 400 ) );
 	}
 
 	foreach ( $requests as $request ) {
 		// If the method or route is not set then we do not run the requests.
 		if ( ! isset( $request['method'] ) || ! isset( $request['route'] ) ) {
-			return new WP_Error( 'rest_invald_param', esc_html__( 'You must specify the method and route for each request.' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', esc_html__( 'You must specify the method and route for each request.' ), array( 'status' => 400 ) );
 		}
 
 		if ( isset( $request['params'] ) && ! is_array( $request['params'] ) ) {
-			return new WP_Error( 'rest_invald_param', esc_html__( 'You must specify the params for each request as an array of named key value pairs.' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', esc_html__( 'You must specify the params for each request as an array of named key value pairs.' ), array( 'status' => 400 ) );
 		}
 	}
 
