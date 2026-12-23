@@ -15,7 +15,7 @@ Any API response which contains multiple resources supports several common query
  	* For example, `/wp/v2/posts?per_page=1` will return only the first post in the collection
 
 * `?offset=`: specify an arbitrary offset at which to start retrieving posts
- 	* For example, `/wp/v2/posts?offset=6` will use the default number of posts per page, but start at the 6th post in the collection
+ 	* For example, `/wp/v2/posts?offset=6` will use the default number of posts per page, but skip the first 6 posts and start at the 7th post in the collection
  	* `?per_page=5&page=4` is equivalent to `?per_page=5&offset=15`
 
 [tip]
