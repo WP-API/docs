@@ -44,9 +44,11 @@ function prefix_register_example_routes() {
     // register_rest_route() handles more arguments but we are going to stick to the basics for now.
     register_rest_route( 'hello-world/v1', '/phrase', array(
         // By using this constant we ensure that when the WP_REST_Server changes our readable endpoints will work as intended.
-        'methods'  => WP_REST_Server::READABLE,
+        'methods'             => WP_REST_Server::READABLE,
         // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-        'callback' => 'prefix_get_endpoint_phrase',
+        'callback'            => 'prefix_get_endpoint_phrase',
+        // Public endpoint; return true so anyone can access it.
+        'permission_callback' => '__return_true',
     ) );
 }
 
@@ -150,16 +152,20 @@ function prefix_register_product_routes() {
     // Here we are registering our route for a collection of products.
     register_rest_route( 'my-shop/v1', '/products', array(
         // By using this constant we ensure that when the WP_REST_Server changes our readable endpoints will work as intended.
-        'methods'  => WP_REST_Server::READABLE,
+        'methods'             => WP_REST_Server::READABLE,
         // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-        'callback' => 'prefix_get_products',
+        'callback'            => 'prefix_get_products',
+        // Public endpoint; return true so anyone can access it.
+        'permission_callback' => '__return_true',
     ) );
     // Here we are registering our route for single products. The (?P<id>[\d]+) is our path variable for the ID, which, in this example, can only be some form of positive number.
     register_rest_route( 'my-shop/v1', '/products/(?P<id>[\d]+)', array(
         // By using this constant we ensure that when the WP_REST_Server changes our readable endpoints will work as intended.
-        'methods'  => WP_REST_Server::READABLE,
+        'methods'             => WP_REST_Server::READABLE,
         // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-        'callback' => 'prefix_get_product',
+        'callback'            => 'prefix_get_product',
+        // Public endpoint; return true so anyone can access it.
+        'permission_callback' => '__return_true',
     ) );
 }
 
@@ -212,15 +218,21 @@ function prefix_register_product_routes() {
     register_rest_route( 'my-shop/v1', '/products', array(
         array(
             // By using this constant we ensure that when the WP_REST_Server changes, our readable endpoints will work as intended.
-            'methods'  => WP_REST_Server::READABLE,
+            'methods'             => WP_REST_Server::READABLE,
             // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-            'callback' => 'prefix_get_products',
+            'callback'            => 'prefix_get_products',
+            // Public endpoint; return true so anyone can access it.
+            'permission_callback' => '__return_true',
         ),
         array(
             // By using this constant we ensure that when the WP_REST_Server changes, our create endpoints will work as intended.
-            'methods'  => WP_REST_Server::CREATABLE,
+            'methods'             => WP_REST_Server::CREATABLE,
             // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-            'callback' => 'prefix_create_product',
+            'callback'            => 'prefix_create_product',
+            // Restrict creation to users who can edit posts.
+            'permission_callback' => function () {
+                return current_user_can( 'edit_posts' );
+            },
         ),
     ) );
 }
@@ -366,11 +378,13 @@ function prefix_register_example_routes() {
     // register_rest_route() handles more arguments but we are going to stick to the basics for now.
     register_rest_route( 'my-colors/v1', '/colors', array(
         // By using this constant we ensure that when the WP_REST_Server changes our readable endpoints will work as intended.
-        'methods'  => WP_REST_Server::READABLE,
+        'methods'             => WP_REST_Server::READABLE,
         // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-        'callback' => 'prefix_get_colors',
+        'callback'            => 'prefix_get_colors',
+        // Public endpoint; return true so anyone can access it.
+        'permission_callback' => '__return_true',
         // Here we register our permissions callback. The callback is fired before the main callback to check if the current user can access the endpoint.
-        'args' => prefix_get_color_arguments(),
+        'args'                => prefix_get_color_arguments(),
     ) );
 }
 
@@ -466,11 +480,13 @@ function prefix_register_example_routes() {
     // register_rest_route() handles more arguments but we are going to stick to the basics for now.
     register_rest_route( 'my-colors/v1', '/colors', array(
         // By using this constant we ensure that when the WP_REST_Server changes our readable endpoints will work as intended.
-        'methods'  => WP_REST_Server::READABLE,
+        'methods'             => WP_REST_Server::READABLE,
         // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-        'callback' => 'prefix_get_colors',
+        'callback'            => 'prefix_get_colors',
+        // Public endpoint; return true so anyone can access it.
+        'permission_callback' => '__return_true',
         // Here we register our permissions callback. The callback is fired before the main callback to check if the current user can access the endpoint.
-        'args' => prefix_get_color_arguments(),
+        'args'                => prefix_get_color_arguments(),
     ) );
 }
 
@@ -551,11 +567,13 @@ function prefix_register_example_routes() {
     // register_rest_route() handles more arguments but we are going to stick to the basics for now.
     register_rest_route( 'my-plugin/v1', '/sanitized-data', array(
         // By using this constant we ensure that when the WP_REST_Server changes our readable endpoints will work as intended.
-        'methods'  => WP_REST_Server::READABLE,
+        'methods'             => WP_REST_Server::READABLE,
         // Here we register our callback. The callback is fired when this endpoint is matched by the WP_REST_Server class.
-        'callback' => 'prefix_get_item',
+        'callback'            => 'prefix_get_item',
+        // Public endpoint; return true so anyone can access it.
+        'permission_callback' => '__return_true',
         // Here we register our permissions callback. The callback is fired before the main callback to check if the current user can access the endpoint.
-        'args' => prefix_get_data_arguments(),
+        'args'                => prefix_get_data_arguments(),
     ) );
 }
 
